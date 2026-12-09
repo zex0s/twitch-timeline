@@ -293,8 +293,10 @@ function tick() {
     else if (spinner.previousSibling !== dvr) dvr.after(spinner);
   } else if (startedAt && (watched == null || !twitchVideo()?.paused)) watched = uptime();
   const overlay = [...document.querySelectorAll('.video-player .video-player__overlay')].find(o => o.offsetHeight);
-  // No VOD (VODs off, or sub-only): nothing to rewind, so no bar
-  if (!vodUrl || !overlay) return bar.remove();
+  // No VOD (VODs off, or sub-only): nothing to rewind, so no bar. Twitch's own
+  // rewind bar showing (subs, Turbo): use that, unless rewound with this one.
+  const native = document.querySelector('.video-player [data-a-target="player-seekbar"]');
+  if (!vodUrl || !overlay || (native && !dvr)) return bar.remove();
   if (bar.parentElement !== overlay) overlay.append(bar);
   bar.classList.toggle('tt-dvr', !!dvr);
   time.textContent = fmt(watched, true);
