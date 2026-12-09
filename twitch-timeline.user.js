@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch Timeline
 // @namespace    https://github.com/zex0s/twitch-timeline
-// @version      1.0.6
+// @version      1.0.7
 // @description  Rewind live Twitch streams: a timeline under the player, Skip to Live, and a "Chat is Live" notice.
 // @author       zex0s
 // @match        https://www.twitch.tv/*
@@ -291,6 +291,17 @@ function goLive() {
 }
 
 function tick() {
+  // Another copy started after this one (extension updated under an open tab,
+  // or the userscript also installed): the newest runs, this one retires.
+  if (document.documentElement.dataset.ttInstance !== instance) {
+    clearInterval(timer);
+    goLive();
+    unload(pre);
+    bar.remove();
+    notice.remove();
+    toggle.remove();
+    return;
+  }
   const name = location.pathname.split('/')[1].toLowerCase();
   if (name !== channel) {
     channel = name;
@@ -354,5 +365,6 @@ function tick() {
   fill.style.width = knob.style.left = Math.min(100, (watched / uptime()) * 100) + '%';
 }
 
-setInterval(tick, 250);
+const instance = document.documentElement.dataset.ttInstance = Math.random().toString(36).slice(2);
+const timer = setInterval(tick, 250);
 })();
