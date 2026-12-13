@@ -25,7 +25,7 @@ bar.innerHTML = `
     <span class="tt-time"></span>
     <button class="tt-live" type="button" data-tip="Skip to Live">
       <span>LIVE</span>
-      <svg viewBox="0 0 11 11" width="11" height="11"><path d="M0 0v11l8-5.5z M9.5 0H11v11H9.5z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5.794 4.578 16 12 5.794 19.422A.5.5 0 0 1 5 19.018V4.982a.5.5 0 0 1 .794-.404ZM17 4h2v16h-2V4Z" fill="currentColor"/></svg>
     </button>
   </div>
   <div class="tt-track-wrap">

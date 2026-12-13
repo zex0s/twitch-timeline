@@ -5,9 +5,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 40px; /* line sits on the 50px controls' top edge, like Twitch's */
+  bottom: 40px; /* same spot as Twitch's own rewind bar */
   z-index: 1;
-  padding: 0 16px 4px;
+  padding: 0 16px;
   color: #fff;
   font-family: inherit;
   opacity: 0;
@@ -23,36 +23,30 @@
   pointer-events: auto;
 }
 
+/* Sizes and colors measured off Twitch's own rewind bar (Dec 2026) */
 .tt-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 19px;
-  margin-bottom: 3px;
+  height: 19.6px;
 }
 
 .tt-time,
 .tt-tip {
   font-size: 14px;
   font-weight: 400;
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
+  line-height: 19.6px;
 }
-.tt-time { text-shadow: 0 0 2px rgba(0, 0, 0, 0.4); }
 
-/* Hover time */
-.tt-tip {
-  padding: 0 6px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.55);
-  text-shadow: none;
-}
+/* Hover time: a pill 14px above the line */
 .tt-tip {
   display: none;
   position: absolute;
-  top: 0;
+  top: -14px;
   transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 9000px;
+  background: rgba(0, 0, 0, 0.6);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -62,17 +56,17 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 5px;
-  height: 19px;
+  gap: 4px;
+  height: 19.6px;
   border: 0;
-  border-radius: 5px;
-  padding: 0 6px;
+  border-radius: 4px;
+  padding: 1px 5px;
   background: #eb0400;
   color: #fff;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 16.8px;
   cursor: default;
 }
 .tt-live svg { display: none; }
@@ -80,19 +74,27 @@
 .tt-track-wrap {
   display: flex;
   align-items: center;
-  height: 14px;
+  height: 20px;
   cursor: pointer;
 }
 .tt-track {
   position: relative;
   flex: 1;
   height: 4px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.3);
+}
+/* The line, drawn separately so it can end before the dot when rewound
+   while the track (what clicks measure against) keeps its width */
+.tt-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
 }
 .tt-fill {
+  position: relative;
   height: 100%;
-  border-radius: 2px;
+  border-radius: 4px;
   background: #a970ff;
 }
 .tt-knob {
@@ -122,45 +124,33 @@
 
 /* Behind live */
 .tt-dvr .tt-live {
-  gap: 8px;
-  padding: 0 7px 0 4px;
-  border-radius: 4px;
+  padding: 0 4px;
   background: #323239;
   color: #efeff1;
-  font-weight: 700;
+  font-size: 14px;
+  line-height: 19.6px;
   cursor: pointer;
 }
 .tt-dvr .tt-live svg { display: block; }
 .tt-dvr .tt-dot { display: block; }
-.tt-dvr .tt-track { background: linear-gradient(to right, rgba(255, 255, 255, 0.3) calc(100% - 16px), transparent 0); }
+.tt-dvr .tt-track::before { right: 16px; }
 
-.tt-dvr .tt-live:hover::after,
-.tt-dvr .tt-live:hover::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-/* Right-aligned to the button so it can't run off the player's edge */
+/* "Skip to Live", centered 10px above the button, no arrow */
 .tt-dvr .tt-live:hover::after {
   content: attr(data-tip);
-  right: 0;
-  bottom: calc(100% + 9px);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
   padding: 4px 8px;
   border-radius: 4px;
   background: #fff;
   color: #0e0e10;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0;
+  line-height: 19.6px;
   white-space: nowrap;
-}
-.tt-dvr .tt-live:hover::before {
-  left: 50%;
-  bottom: calc(100% + 1px);
-  transform: translateX(-50%);
-  border: 4px solid transparent;
-  border-top-color: #fff;
+  pointer-events: none;
 }
 
 /* "Chat is Live" notice */
